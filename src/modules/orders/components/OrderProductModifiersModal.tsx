@@ -214,24 +214,24 @@ export default function OrderProductModifiersModal({
   return (
     <div className="fixed inset-0 z-[130] flex items-center justify-center bg-black/50 sm:p-4">
       <div role="dialog" aria-modal="true" aria-labelledby="order-modifiers-title"
-        className="flex h-dvh w-full flex-col overflow-hidden bg-[#F6F5F0] text-[#24382A] sm:h-auto sm:max-h-[92dvh] sm:max-w-lg sm:rounded-3xl sm:shadow-2xl">
-        <header className="flex shrink-0 items-center gap-3 border-b border-[#E3EADD] bg-white px-4 py-4 sm:px-6">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#E3EADD] text-[#36543B]">
+        className="flex h-dvh w-full flex-col overflow-hidden bg-[#F1EFFF] text-[#242424] sm:h-auto sm:max-h-[92dvh] sm:max-w-lg sm:rounded-3xl sm:shadow-2xl">
+        <header className="flex shrink-0 items-center gap-3 border-b border-[#E6E4FF] bg-white px-4 py-4 sm:px-6">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#E6E4FF] text-[#3730A3]">
             <Coffee size={24} aria-hidden="true" />
           </div>
           <div className="min-w-0 flex-1">
             <p className="text-xs font-medium text-gray-600">Personalizar producto</p>
             <h3 id="order-modifiers-title" className="break-words text-xl font-bold">{product.name}</h3>
-            <p className="text-sm font-semibold text-[#36543B]">{formatCurrency(product.priceInCents)}</p>
+            <p className="text-sm font-semibold text-[#3730A3]">{formatCurrency(product.priceInCents)}</p>
           </div>
-          <button type="button" onClick={onClose} aria-label="Cerrar" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200 focus-visible:ring-2 focus-visible:ring-[#36543B]">
+          <button type="button" onClick={onClose} aria-label="Cerrar" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200 focus-visible:ring-2 focus-visible:ring-[#535BF2]">
             <X size={20} />
           </button>
         </header>
         <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain p-4 sm:p-6">
           {loading ? (
             <div role="status" className="flex flex-col items-center gap-3 py-12 text-sm text-gray-600">
-              <LoaderCircle className="animate-spin text-[#36543B]" size={28} />
+              <LoaderCircle className="animate-spin text-[#3730A3]" size={28} />
               Cargando modificadores...
             </div>
           ) : error ? (
@@ -243,7 +243,7 @@ export default function OrderProductModifiersModal({
               const selectedCount = group.options.filter((option) => selectedOptionIds.includes(option.id)).length;
               const complete = selectedCount >= group.minSelections && selectedCount <= group.maxSelections;
               return (
-                <section key={group.id} className="space-y-3 rounded-2xl border border-[#E3EADD] bg-white p-4">
+                <section key={group.id} className="space-y-3 rounded-2xl border border-[#E6E4FF] bg-white p-4">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="min-w-0">
                       <h4 className="text-base font-bold">{group.name}</h4>
@@ -255,7 +255,7 @@ export default function OrderProductModifiersModal({
                             : `Selecciona entre ${group.minSelections} y ${group.maxSelections} opciones`}
                       </p>
                     </div>
-                    <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${complete ? "bg-[#E3EADD] text-[#36543B]" : "bg-amber-50 text-amber-800"}`}>
+                    <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${complete ? "bg-[#E6E4FF] text-[#3730A3]" : "bg-amber-50 text-amber-800"}`}>
                       {complete && <Check size={13} aria-hidden="true" />}
                       {group.minSelections === 0 ? "Opcional" : complete ? "Completo" : "Obligatorio"}
                     </span>
@@ -267,13 +267,13 @@ export default function OrderProductModifiersModal({
                       {group.options.map((option) => {
                         const checked = selectedOptionIds.includes(option.id);
                         return (
-                          <label key={option.id} className={`relative flex min-h-[56px] cursor-pointer items-center gap-3 rounded-xl border px-3 py-3 transition-colors focus-within:ring-2 focus-within:ring-[#36543B] ${checked ? "border-[#36543B] bg-[#E3EADD]" : "border-gray-200 bg-[#FAFAF8] hover:border-[#9BAD91]"}`}>
+                          <label key={option.id} className={`relative flex min-h-[56px] cursor-pointer items-center gap-3 rounded-xl border px-3 py-3 transition-colors focus-within:ring-2 focus-within:ring-[#535BF2] ${checked ? "border-[#535BF2] bg-[#E6E4FF]" : "border-gray-200 bg-[#F8F7FF] hover:border-[#A5A9FF]"}`}>
                             <input className="sr-only" type={group.maxSelections === 1 ? "radio" : "checkbox"} name={`modifier-group-${group.id}`} checked={checked} onChange={() => toggleOption(group.id, option.id, group.maxSelections)} />
-                            <span aria-hidden="true" className={`flex h-6 w-6 shrink-0 items-center justify-center border ${group.maxSelections === 1 ? "rounded-full" : "rounded-md"} ${checked ? "border-[#36543B] bg-[#36543B] text-white" : "border-gray-400 bg-white"}`}>
+                            <span aria-hidden="true" className={`flex h-6 w-6 shrink-0 items-center justify-center border ${group.maxSelections === 1 ? "rounded-full" : "rounded-md"} ${checked ? "border-[#535BF2] bg-[#A5A9FF] text-[#302A81]" : "border-gray-400 bg-white"}`}>
                               {checked && <Check size={15} strokeWidth={3} />}
                             </span>
                             <span className="min-w-0 flex-1 break-words text-sm font-medium">{option.name}</span>
-                            <span className={`shrink-0 text-xs font-semibold ${option.priceInCents === 0 ? "text-gray-600" : "text-[#36543B]"}`}>
+                            <span className={`shrink-0 text-xs font-semibold ${option.priceInCents === 0 ? "text-gray-600" : "text-[#3730A3]"}`}>
                               {option.priceInCents === 0 ? "Incluido" : `+${formatCurrency(option.priceInCents)}`}
                             </span>
                           </label>
@@ -287,21 +287,21 @@ export default function OrderProductModifiersModal({
             })
           )}
         </div>
-        <footer className="shrink-0 space-y-3 border-t border-[#E3EADD] bg-white px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6">
+        <footer className="shrink-0 space-y-3 border-t border-[#E6E4FF] bg-white px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6">
           <div className="flex items-center justify-between">
             <span className="font-semibold">Cantidad</span>
-            <div className="flex items-center gap-3 rounded-xl bg-[#F6F5F0] p-1">
+            <div className="flex items-center gap-3 rounded-xl bg-[#F1EFFF] p-1">
               <button type="button" aria-label="Disminuir cantidad" onClick={() => setQuantity((value) => Math.max(1, value - 1))} disabled={quantity <= 1} className="flex h-11 w-11 items-center justify-center rounded-lg border border-gray-200 bg-white disabled:opacity-40"><Minus size={19} /></button>
               <span className="min-w-6 text-center text-lg font-bold tabular-nums">{quantity}</span>
-              <button type="button" aria-label="Aumentar cantidad" onClick={() => setQuantity((value) => value + 1)} className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#36543B] text-white"><Plus size={19} /></button>
+              <button type="button" aria-label="Aumentar cantidad" onClick={() => setQuantity((value) => value + 1)} className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#A5A9FF] text-[#302A81]"><Plus size={19} /></button>
             </div>
           </div>
           <div className="flex items-center justify-between gap-2">
             <span className="text-sm text-gray-600">Subtotal estimado</span>
-            <span aria-live="polite" className="text-2xl font-bold tabular-nums text-[#36543B]">{formatCurrency(estimatedUnitPriceInCents * quantity)}</span>
+            <span aria-live="polite" className="text-2xl font-bold tabular-nums text-[#3730A3]">{formatCurrency(estimatedUnitPriceInCents * quantity)}</span>
           </div>
           {validationError && !loading && !error && <p className="text-xs text-amber-800">{validationError}</p>}
-          <button type="button" onClick={handleAdd} disabled={loading || Boolean(error) || Boolean(validationError)} className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#36543B] px-4 py-3 font-semibold text-white transition-colors hover:bg-[#29442E] disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-600">
+          <button type="button" onClick={handleAdd} disabled={loading || Boolean(error) || Boolean(validationError)} className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#A5A9FF] px-4 py-3 font-semibold text-[#302A81] transition-colors hover:bg-[#B9BCFF] disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-600">
             <Plus size={20} aria-hidden="true" /> Agregar al pedido
           </button>
         </footer>
