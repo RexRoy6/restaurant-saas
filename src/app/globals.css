@@ -1,9 +1,25 @@
-
 @import "tailwindcss";
 
 @theme {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* PALETA POS HOSPIHOST */
+
+  --color-pos-primary: #a5a9ff;
+  --color-pos-primary-hover: #b9bcff;
+  --color-pos-primary-foreground: #302a81;
+
+  --color-pos-selected: #e6e4ff;
+  --color-pos-background: #f1efff;
+  --color-pos-surface: #ffffff;
+  --color-pos-surface-muted: #f8f7ff;
+
+  --color-pos-foreground: #242424;
+  --color-pos-accent: #3730a3;
+
+  --color-pos-border: #e6e4ff;
+  --color-pos-active-border: #535bf2;
 }
 
 @layer base {

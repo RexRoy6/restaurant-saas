@@ -1,8 +1,11 @@
-
 "use client";
 
 import { useState } from "react";
 import {
+  ArrowLeft,
+  ChevronRight,
+  Coffee,
+  LoaderCircle,
   Minus,
   Plus,
   ShoppingCart,
@@ -88,6 +91,9 @@ export default function CreateOrderModal({
   ] = useState<Product | null>(null);
 
   const [formError, setFormError] = useState("");
+
+  // Estado exclusivamente visual para pantallas pequeñas.
+  const [showMobileCart, setShowMobileCart] = useState(false);
 
   const availableProducts = products.filter(
     (product) => product.isAvailable,
@@ -221,17 +227,25 @@ export default function CreateOrderModal({
 
   return (
     <>
-      <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/40 p-4">
-        <div className="flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-white shadow-xl">
-          {/* HEADER */}
-          <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4">
-            <div>
-              <h3 className="text-lg font-semibold text-gray-900">
-                Agregar productos
-              </h3>
+      <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/50 md:p-4">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="create-order-title"
+          className="flex h-dvh w-full flex-col overflow-hidden bg-pos-background text-pos-foreground md:h-[92dvh] md:max-w-6xl md:rounded-3xl md:shadow-2xl"
+        >
+          {/* Encabezado */}
+          <header className="flex shrink-0 items-center gap-3 border-b border-pos-border bg-pos-surface px-4 py-4 md:px-6">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-pos-selected text-pos-accent">
+              <Coffee size={24} aria-hidden="true" />
+            </div>
 
-              <p className="mt-1 text-sm text-gray-500">
-                Selecciona y personaliza los productos.
+            <div className="min-w-0 flex-1">
+              <h3 id="create-order-title" className="text-xl font-bold">
+                Nueva orden
+              </h3>
+              <p className="text-sm text-gray-600">
+                Agrega y personaliza los productos.
               </p>
             </div>
 
@@ -239,40 +253,29 @@ export default function CreateOrderModal({
               type="button"
               onClick={handleClose}
               disabled={saving}
-              className="rounded-lg p-2 text-gray-400 transition hover:bg-gray-100 hover:text-gray-700 disabled:opacity-50"
               aria-label="Cerrar"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-600 transition-colors hover:bg-gray-200 focus-visible:ring-2 focus-visible:ring-pos-active-border disabled:opacity-50"
             >
               <X size={20} />
             </button>
-          </div>
+          </header>
 
-          {/* CONTENT */}
-          <div className="grid min-h-0 flex-1 md:grid-cols-[minmax(0,1fr)_340px]">
-            {/* PRODUCT CATALOG */}
-            <div className="min-h-0 overflow-y-auto p-6">
-              {loading ? (
-                <p className="py-10 text-center text-sm text-gray-500">
-                  Cargando productos...
-                </p>
-              ) : loadError ? (
-                <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
-                  {loadError}
-                </div>
-              ) : (
-                <>
+          <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_340px] lg:grid-cols-[minmax(0,1fr)_360px]">
+            {/* Catálogo */}
+            <section
+              aria-label="Catálogo de productos"
+              className={`${showMobileCart ? "hidden" : "flex"} min-h-0 min-w-0 flex-col md:flex`}
+            >
+              {!loading && !loadError && (
+                <div className="shrink-0 border-b border-pos-border bg-pos-background pt-4">
                   {categories.length > 0 && (
-                    <div className="mb-6 overflow-x-auto">
-                      <div className="flex min-w-max gap-2">
+                    <nav aria-label="Categorías de productos" className="overflow-x-auto px-4 pb-3 md:px-6">
+                      <div className="flex w-max items-center gap-2">
                         <button
                           type="button"
-                          onClick={() =>
-                            setSelectedCategoryId(null)
-                          }
-                          className={
-                            selectedCategoryId === null
-                              ? "rounded-full bg-gray-900 px-4 py-2 text-sm font-medium text-white"
-                              : "rounded-full border border-gray-200 px-4 py-2 text-sm text-gray-600 hover:bg-gray-50"
-                          }
+                          aria-pressed={selectedCategoryId === null}
+                          onClick={() => setSelectedCategoryId(null)}
+                          className={`min-h-11 shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-pos-active-border ${selectedCategoryId === null ? "border-pos-active-border bg-pos-primary text-pos-primary-foreground" : "border-pos-border bg-pos-surface text-pos-accent hover:border-pos-primary"}`}
                         >
                           Todos
                         </button>
@@ -281,220 +284,238 @@ export default function CreateOrderModal({
                           <button
                             key={category.id}
                             type="button"
-                            onClick={() =>
-                              setSelectedCategoryId(
-                                category.id,
-                              )
-                            }
-                            className={
-                              selectedCategoryId ===
-                              category.id
-                                ? "rounded-full bg-gray-900 px-4 py-2 text-sm font-medium text-white"
-                                : "rounded-full border border-gray-200 px-4 py-2 text-sm text-gray-600 hover:bg-gray-50"
-                            }
+                            aria-pressed={selectedCategoryId === category.id}
+                            onClick={() => setSelectedCategoryId(category.id)}
+                            className={`min-h-11 shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-pos-active-border ${selectedCategoryId === category.id ? "border-pos-active-border bg-pos-primary text-pos-primary-foreground" : "border-pos-border bg-pos-surface text-pos-accent hover:border-pos-primary"}`}
                           >
                             {category.name}
                           </button>
                         ))}
                       </div>
-                    </div>
+                    </nav>
                   )}
 
-                  {availableProducts.length === 0 ? (
-                    <div className="py-10 text-center">
-                      <ShoppingCart
-                        size={28}
-                        className="mx-auto text-gray-300"
-                      />
-                      <p className="mt-3 font-medium text-gray-900">
-                        No hay productos disponibles
-                      </p>
-                    </div>
-                  ) : visibleProducts.length === 0 ? (
-                    <p className="py-10 text-center text-sm text-gray-500">
-                      No hay productos en esta categoría.
-                    </p>
-                  ) : (
-                    <div className="grid gap-3 sm:grid-cols-2">
-                      {visibleProducts.map((product) => {
-                        const category = categories.find(
-                          (item) =>
-                            item.id === product.categoryId,
-                        );
-
-                        return (
-                          <div
-                            key={product.id}
-                            className="rounded-xl border border-gray-200 p-4"
-                          >
-                            <div className="flex items-start justify-between gap-3">
-                              <div className="min-w-0">
-                                <p className="font-medium text-gray-900">
-                                  {product.name}
-                                </p>
-                                <p className="mt-1 text-xs text-gray-400">
-                                  {category?.name ??
-                                    "Categoría"}
-                                </p>
-                              </div>
-
-                              <p className="shrink-0 text-sm font-semibold text-gray-900">
-                                {formatCurrency(
-                                  product.priceInCents,
-                                )}
-                              </p>
-                            </div>
-
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setSelectedProduct(product)
-                              }
-                              disabled={saving}
-                              className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-gray-900 px-3 py-2 text-sm font-medium text-white hover:bg-gray-800 disabled:opacity-50"
-                            >
-                              <Plus size={16} />
-                              Agregar
-                            </button>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  )}
-                </>
-              )}
-            </div>
-
-            {/* CART */}
-            <div className="flex min-h-0 flex-col border-t border-gray-200 bg-gray-50 md:border-l md:border-t-0">
-              <div className="border-b border-gray-200 px-5 py-4">
-                <div className="flex items-center gap-2">
-                  <ShoppingCart size={18} />
-                  <h4 className="font-semibold text-gray-900">
-                    Pedido actual
-                  </h4>
+                  <div className="flex items-center justify-between gap-3 px-4 pb-3 md:px-6">
+                    <h4 className="text-lg font-bold">
+                      {selectedCategoryId === null
+                        ? "Menú"
+                        : categories.find((category) => category.id === selectedCategoryId)?.name ?? "Menú"}
+                    </h4>
+                    <span className="shrink-0 text-xs font-medium text-gray-600">
+                      {visibleProducts.length} {visibleProducts.length === 1 ? "disponible" : "disponibles"}
+                    </span>
+                  </div>
                 </div>
+              )}
 
-                <p className="mt-1 text-xs text-gray-500">
-                  {totalQuantity}{" "}
-                  {totalQuantity === 1
-                    ? "producto"
-                    : "productos"}
-                </p>
+              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 md:p-6">
+                {loading ? (
+                  <div role="status" className="flex flex-col items-center gap-3 py-12 text-sm text-gray-600">
+                    <LoaderCircle size={28} className="animate-spin text-pos-accent" />
+                    Cargando productos...
+                  </div>
+                ) : loadError ? (
+                  <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+                    {loadError}
+                  </div>
+                ) : availableProducts.length === 0 ? (
+                  <div className="flex flex-col items-center gap-3 rounded-2xl border border-pos-border bg-pos-surface p-8 text-center">
+                    <ShoppingCart size={28} className="text-pos-accent" aria-hidden="true" />
+                    <p className="font-medium">No hay productos disponibles</p>
+                  </div>
+                ) : visibleProducts.length === 0 ? (
+                  <div className="rounded-2xl border border-pos-border bg-pos-surface p-8 text-center text-sm text-gray-600">
+                    No hay productos en esta categoría.
+                  </div>
+                ) : (
+                  <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
+                    {visibleProducts.map((product) => {
+                      const category = categories.find(
+                        (item) => item.id === product.categoryId,
+                      );
+
+                      return (
+                        <button
+                          key={product.id}
+                          type="button"
+                          onClick={() => setSelectedProduct(product)}
+                          disabled={saving}
+                          aria-label={`Agregar ${product.name}, ${formatCurrency(product.priceInCents)}`}
+                          className="flex min-h-[96px] min-w-0 items-center gap-3 rounded-2xl border border-pos-border bg-pos-surface p-3 text-left transition-colors hover:border-pos-primary hover:bg-pos-surface-muted focus-visible:ring-2 focus-visible:ring-pos-active-border active:border-pos-active-border active:bg-pos-selected disabled:opacity-50"
+                        >
+                          <div className="min-w-0 flex-1">
+                            <p className="break-words text-base font-semibold leading-snug">
+                              {product.name}
+                            </p>
+                            <p className="mt-1 break-words text-xs text-gray-600">
+                              {category?.name ?? "Categoría"}
+                            </p>
+                            <p className="mt-1 text-base font-bold tabular-nums text-pos-accent">
+                              {formatCurrency(product.priceInCents)}
+                            </p>
+                          </div>
+
+                          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-pos-primary text-pos-primary-foreground" aria-hidden="true">
+                            <Plus size={22} />
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
 
-              <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4">
-                {cart.length === 0 ? (
-                  <p className="py-8 text-center text-sm text-gray-400">
-                    Todavía no agregas productos.
+              {/* Barra del pedido: únicamente en móviles */}
+              <footer className="shrink-0 border-t border-pos-border bg-pos-surface px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] md:hidden">
+                <button
+                  type="button"
+                  onClick={() => setShowMobileCart(true)}
+                  className="flex min-h-[60px] w-full items-center gap-3 rounded-xl bg-pos-primary px-4 py-3 text-left text-pos-primary-foreground transition-colors hover:bg-pos-primary-hover focus-visible:ring-2 focus-visible:ring-pos-active-border focus-visible:ring-offset-2"
+                >
+                  <ShoppingCart size={23} className="shrink-0" aria-hidden="true" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold">Ver pedido</span>
+                    <span className="block text-xs text-pos-primary-foreground">
+                      {totalQuantity} {totalQuantity === 1 ? "producto" : "productos"}
+                    </span>
+                  </span>
+                  <span className="shrink-0 text-lg font-bold tabular-nums">
+                    {formatCurrency(totalInCents)}
+                  </span>
+                  <ChevronRight size={18} className="shrink-0" aria-hidden="true" />
+                </button>
+              </footer>
+            </section>
+
+            {/* Carrito: pantalla en móvil, panel lateral en escritorio */}
+            <section
+              aria-label="Pedido actual"
+              className={`${showMobileCart ? "flex" : "hidden"} min-h-0 min-w-0 flex-col bg-pos-surface-muted md:flex md:border-l md:border-pos-border`}
+            >
+              <header className="flex shrink-0 items-center gap-3 border-b border-pos-border bg-pos-surface px-4 py-4 md:px-5">
+                <button
+                  type="button"
+                  onClick={() => setShowMobileCart(false)}
+                  disabled={saving}
+                  aria-label="Volver al menú"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-pos-selected text-pos-accent focus-visible:ring-2 focus-visible:ring-pos-active-border disabled:opacity-50 md:hidden"
+                >
+                  <ArrowLeft size={20} />
+                </button>
+
+                <div className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-pos-selected text-pos-accent md:flex">
+                  <ShoppingCart size={20} aria-hidden="true" />
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <h4 className="text-lg font-bold">Pedido actual</h4>
+                  <p className="text-sm text-gray-600">
+                    {totalQuantity} {totalQuantity === 1 ? "producto" : "productos"}
                   </p>
+                </div>
+              </header>
+
+              <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain p-4">
+                {cart.length === 0 ? (
+                  <div className="flex flex-col items-center gap-3 py-10 text-center">
+                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-pos-selected text-pos-accent">
+                      <ShoppingCart size={30} aria-hidden="true" />
+                    </div>
+                    <p className="font-semibold">Tu pedido está vacío</p>
+                    <p className="max-w-xs text-sm text-gray-600">
+                      Selecciona productos del menú para comenzar.
+                    </p>
+                  </div>
                 ) : (
                   cart.map((item) => (
-                    <div
-                      key={item.cartId}
-                      className="rounded-xl border border-gray-200 bg-white p-3"
-                    >
+                    <article key={item.cartId} className="rounded-2xl border border-pos-border bg-pos-surface p-3">
                       <div className="flex items-start justify-between gap-2">
-                        <div>
-                          <p className="text-sm font-semibold text-gray-900">
+                        <div className="min-w-0 flex-1">
+                          <p className="break-words text-base font-bold leading-snug">
                             {item.productName}
                           </p>
 
-                          {item.modifierSummary.length >
-                            0 && (
-                            <div className="mt-1 space-y-0.5">
-                              {item.modifierSummary.map(
-                                (summary, index) => (
-                                  <p
-                                    key={`${summary}-${index}`}
-                                    className="text-xs text-gray-500"
-                                  >
-                                    {summary}
-                                  </p>
-                                ),
-                              )}
-                            </div>
+                          {item.modifierSummary.length > 0 && (
+                            <ul className="mt-2 space-y-1">
+                              {item.modifierSummary.map((summary, index) => (
+                                <li key={`${summary}-${index}`} className="flex items-start gap-2 text-xs text-gray-600">
+                                  <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-pos-primary" />
+                                  <span className="min-w-0 break-words">{summary}</span>
+                                </li>
+                              ))}
+                            </ul>
                           )}
                         </div>
 
                         <button
                           type="button"
-                          onClick={() =>
-                            removeCartItem(item.cartId)
-                          }
+                          onClick={() => removeCartItem(item.cartId)}
                           disabled={saving}
-                          className="text-gray-400 hover:text-red-600 disabled:opacity-50"
                           aria-label={`Eliminar ${item.productName}`}
+                          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gray-50 text-gray-500 transition-colors hover:bg-red-50 hover:text-red-700 focus-visible:ring-2 focus-visible:ring-pos-active-border disabled:opacity-50"
                         >
-                          <Trash2 size={16} />
+                          <Trash2 size={18} />
                         </button>
                       </div>
 
-                      <div className="mt-3 flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2">
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-gray-100 pt-3">
+                        <div className="flex items-center gap-2 rounded-xl bg-pos-background p-1">
                           <button
                             type="button"
-                            onClick={() =>
-                              changeCartQuantity(
-                                item.cartId,
-                                -1,
-                              )
-                            }
+                            onClick={() => changeCartQuantity(item.cartId, -1)}
                             disabled={saving}
-                            className="rounded border border-gray-200 p-1 hover:bg-gray-50 disabled:opacity-50"
+                            aria-label={`Disminuir cantidad de ${item.productName}`}
+                            className="flex h-11 w-11 items-center justify-center rounded-lg border border-gray-200 bg-pos-surface text-pos-accent focus-visible:ring-2 focus-visible:ring-pos-active-border disabled:opacity-50"
                           >
-                            <Minus size={14} />
+                            <Minus size={18} />
                           </button>
 
-                          <span className="min-w-5 text-center text-sm font-semibold">
+                          <span className="min-w-6 text-center font-bold tabular-nums">
                             {item.quantity}
                           </span>
 
                           <button
                             type="button"
-                            onClick={() =>
-                              changeCartQuantity(
-                                item.cartId,
-                                1,
-                              )
-                            }
+                            onClick={() => changeCartQuantity(item.cartId, 1)}
                             disabled={saving}
-                            className="rounded border border-gray-200 p-1 hover:bg-gray-50 disabled:opacity-50"
+                            aria-label={`Aumentar cantidad de ${item.productName}`}
+                            className="flex h-11 w-11 items-center justify-center rounded-lg bg-pos-primary text-pos-primary-foreground focus-visible:ring-2 focus-visible:ring-pos-active-border disabled:opacity-50"
                           >
-                            <Plus size={14} />
+                            <Plus size={18} />
                           </button>
                         </div>
 
-                        <p className="text-sm font-semibold text-gray-900">
-                          {formatCurrency(
-                            item.estimatedUnitPriceInCents *
-                              item.quantity,
-                          )}
+                        <p className="text-base font-bold tabular-nums text-pos-accent">
+                          {formatCurrency(item.estimatedUnitPriceInCents * item.quantity)}
                         </p>
                       </div>
-                    </div>
+                    </article>
                   ))
                 )}
+
+                <button
+                  type="button"
+                  onClick={() => setShowMobileCart(false)}
+                  disabled={saving}
+                  className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-pos-primary bg-pos-surface px-4 py-3 text-sm font-semibold text-pos-accent focus-visible:ring-2 focus-visible:ring-pos-active-border disabled:opacity-50 md:hidden"
+                >
+                  <Plus size={18} aria-hidden="true" />
+                  Agregar más productos
+                </button>
               </div>
 
-              <div className="border-t border-gray-200 bg-white p-4">
+              <footer className="shrink-0 space-y-3 border-t border-pos-border bg-pos-surface px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:px-5">
                 {formError && (
-                  <p className="mb-3 text-sm text-red-600">
-                    {formError}
-                  </p>
+                  <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{formError}</p>
                 )}
 
                 {!formError && error && (
-                  <p className="mb-3 text-sm text-red-600">
-                    {error}
-                  </p>
+                  <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>
                 )}
 
-                <div className="mb-4 flex items-center justify-between">
-                  <span className="text-sm text-gray-500">
-                    Total estimado
-                  </span>
-                  <span className="text-lg font-bold text-gray-900">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-sm text-gray-600">Total estimado</span>
+                  <span aria-live="polite" className="text-2xl font-bold tabular-nums text-pos-accent">
                     {formatCurrency(totalInCents)}
                   </span>
                 </div>
@@ -502,19 +523,23 @@ export default function CreateOrderModal({
                 <button
                   type="button"
                   onClick={() => void handleSubmit()}
-                  disabled={
-                    saving ||
-                    loading ||
-                    cart.length === 0
-                  }
-                  className="w-full rounded-lg bg-gray-900 px-4 py-3 text-sm font-semibold text-white hover:bg-gray-800 disabled:opacity-50"
+                  disabled={saving || loading || cart.length === 0}
+                  className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-pos-primary px-4 py-3 font-semibold text-pos-primary-foreground transition-colors hover:bg-pos-primary-hover focus-visible:ring-2 focus-visible:ring-pos-active-border disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-600"
                 >
-                  {saving
-                    ? "Creando orden..."
-                    : "Crear orden"}
+                  {saving ? (
+                    <>
+                      <LoaderCircle size={20} className="animate-spin" aria-hidden="true" />
+                      Creando orden...
+                    </>
+                  ) : (
+                    <>
+                      <ShoppingCart size={20} aria-hidden="true" />
+                      Crear orden
+                    </>
+                  )}
                 </button>
-              </div>
-            </div>
+              </footer>
+            </section>
           </div>
         </div>
       </div>
