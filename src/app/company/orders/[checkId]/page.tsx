@@ -15,31 +15,27 @@ export default async function OrdersCheckPage({
 }: OrdersCheckPageProps) {
   const { checkId } = await params;
 
-  const parsedCheckId =
-    Number(checkId);
+  const parsedCheckId = Number(checkId);
 
   if (
-    !Number.isSafeInteger(
-      parsedCheckId,
-    ) ||
+    !Number.isSafeInteger(parsedCheckId) ||
     parsedCheckId <= 0
   ) {
     notFound();
   }
 
   return (
-    <div className="relative">
+    <div className="relative min-w-0">
       <PageHeader
         title="Detalle de cuenta"
         icon={FileText}
+        variant="pos"
       />
 
-      <div className="mt-6">
-        <CheckDetail
-          key={parsedCheckId}
-          checkId={parsedCheckId}
-        />
-      </div>
+      <CheckDetail
+        key={parsedCheckId}
+        checkId={parsedCheckId}
+      />
     </div>
   );
 }

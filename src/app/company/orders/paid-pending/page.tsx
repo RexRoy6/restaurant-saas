@@ -1,6 +1,4 @@
-import {
-  CircleCheckBig,
-} from "lucide-react";
+import { CircleCheckBig } from "lucide-react";
 
 import PageHeader from "@/app/components/PageHeader";
 import OrdersTabs from "@/modules/orders/components/OrdersTabs";
@@ -8,17 +6,15 @@ import PaidPendingChecksManager from "@/modules/orders/components/PaidPendingChe
 
 export default function PaidPendingOrdersPage() {
   return (
-    <div className="relative">
+    <div className="relative min-w-0">
       <PageHeader
         title="Órdenes"
         icon={CircleCheckBig}
+        variant="pos"
       />
 
-      <div className="mt-6">
+      <div className="space-y-4 sm:space-y-6">
         <OrdersTabs />
-      </div>
-
-      <div className="mt-6">
         <PaidPendingChecksManager />
       </div>
     </div>

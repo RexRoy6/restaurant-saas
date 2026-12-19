@@ -4,6 +4,10 @@ import {
   Banknote,
   CreditCard,
   Landmark,
+  CheckCircle2,
+  LoaderCircle,
+  ShieldAlert,
+  WalletCards,
   X,
 } from "lucide-react";
 
@@ -362,22 +366,29 @@ export default function PaymentModal({
     }
   };
 
+  // Bloqueo de edición únicamente visual: no modifica el intento guardado.
+  const fieldsLocked =
+    saving || verifyingPayment || !storageReady || paymentPendingVerification;
+
   return (
-    <div className="fixed inset-0 z-[130] flex items-center justify-center bg-black/40 p-4">
-      <div className="w-full max-w-lg rounded-2xl bg-white shadow-xl">
-        <div className="flex items-start justify-between gap-4 border-b border-gray-100 px-6 py-4">
-          <div>
-            <h3 className="text-lg font-semibold text-gray-900">
+    <div className="fixed inset-0 z-[130] flex items-center justify-center bg-black/50 sm:p-4">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="payment-modal-title"
+        className="flex h-dvh w-full flex-col overflow-hidden bg-pos-background text-pos-foreground sm:h-auto sm:max-h-[92dvh] sm:max-w-lg sm:rounded-3xl sm:shadow-2xl"
+      >
+        <header className="flex shrink-0 items-center gap-3 border-b border-pos-border bg-pos-surface px-4 py-4 sm:px-6">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-pos-selected text-pos-accent">
+            <WalletCards size={24} aria-hidden="true" />
+          </div>
+
+          <div className="min-w-0 flex-1">
+            <h3 id="payment-modal-title" className="text-xl font-bold">
               Registrar pago
             </h3>
-
-            <p className="mt-1 text-sm text-gray-500">
-              Saldo restante:{" "}
-              <span className="font-medium text-gray-700">
-                {formatCurrency(
-                  remainingInCents,
-                )}
-              </span>
+            <p className="text-sm text-gray-600">
+              Pago parcial o liquidación de cuenta
             </p>
           </div>
 
@@ -385,157 +396,158 @@ export default function PaymentModal({
             type="button"
             onClick={handleClose}
             disabled={saving}
-            className="rounded-lg p-2 text-gray-400 transition hover:bg-gray-100 hover:text-gray-700 disabled:cursor-not-allowed disabled:opacity-50"
             aria-label="Cerrar"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-600 transition-colors hover:bg-gray-200 focus-visible:ring-2 focus-visible:ring-pos-active-border disabled:cursor-not-allowed disabled:opacity-50"
           >
             <X size={20} />
           </button>
-        </div>
+        </header>
 
-        <form
-          onSubmit={handleSubmit}
-          className="p-6"
-        >
-          <div>
-            <label className="mb-1.5 block text-sm font-medium text-gray-700">
-              Monto
-            </label>
-
-            <div className="flex gap-2">
-              <div className="relative flex-1">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
-                  $
-                </span>
-
-                <input
-                  type="text"
-                  inputMode="decimal"
-                  value={amount}
-                  onChange={(event) =>
-                    setAmount(
-                      event.target.value,
-                    )
-                  }
-                  disabled={saving}
-                  autoFocus
-                  placeholder="0.00"
-                  className="w-full rounded-lg border border-gray-200 py-2.5 pl-7 pr-3 text-sm outline-none transition focus:border-gray-400 disabled:bg-gray-50"
-                />
-              </div>
-
-              <button
-                type="button"
-                onClick={
-                  handlePayRemaining
-                }
-                disabled={saving}
-                className="rounded-lg border border-gray-200 px-3 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 disabled:opacity-50"
-              >
-                Todo
-              </button>
-            </div>
-
-            <p className="mt-1.5 text-xs text-gray-400">
-              Puedes registrar un pago
-              parcial o liquidar el saldo.
-            </p>
-          </div>
-
-          <div className="mt-5">
-            <p className="mb-2 text-sm font-medium text-gray-700">
-              Método de pago
-            </p>
-
-            <div className="grid gap-2 sm:grid-cols-3">
-              <PaymentMethodButton
-                selected={
-                  paymentMethod === "CASH"
-                }
-                icon={
-                  <Banknote size={18} />
-                }
-                label="Efectivo"
-                onClick={() =>
-                  setPaymentMethod("CASH")
-                }
-              />
-
-              <PaymentMethodButton
-                selected={
-                  paymentMethod === "CARD"
-                }
-                icon={
-                  <CreditCard size={18} />
-                }
-                label="Tarjeta"
-                onClick={() =>
-                  setPaymentMethod("CARD")
-                }
-              />
-
-              <PaymentMethodButton
-                selected={
-                  paymentMethod ===
-                  "TRANSFER"
-                }
-                icon={
-                  <Landmark size={18} />
-                }
-                label="Transferencia"
-                onClick={() =>
-                  setPaymentMethod(
-                    "TRANSFER",
-                  )
-                }
-              />
-            </div>
-          </div>
-
-          {formError && (
-            <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-700">
-              {formError}
-            </div>
-          )}
-
-          {!formError && error && (
-            <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-700">
-              {error}
-            </div>
-          )}
-          {paymentPendingVerification && (
-            <div className="mt-5">
-              <button
-                type="button"
-                onClick={handleVerifyPayment}
-                disabled={
-                  saving ||
-                  verifyingPayment ||
-                  !storageReady ||
-                  !onVerifyPayment
-                }
-                className="w-full rounded-lg border border-amber-400 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900 transition hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                {verifyingPayment
-                  ? "Verificando estado del pago..."
-                  : "Verificar estado del pago"}
-              </button>
-
-              <p className="mt-2 text-xs text-amber-800">
-                Esta consulta no registra otro cobro.
-                El intento original permanece protegido
-                hasta confirmar su resultado.
+        <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
+          <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain p-4 sm:p-6">
+            <div className="rounded-2xl border border-pos-border bg-pos-surface p-4">
+              <p className="text-sm font-semibold text-gray-600">Saldo restante</p>
+              <p className="mt-1 break-words text-3xl font-extrabold tabular-nums text-pos-accent">
+                {formatCurrency(remainingInCents)}
               </p>
             </div>
-          )}
-          <div className="mt-6 flex justify-end gap-3">
-            <button
-              type="button"
-              onClick={handleClose}
-              disabled={saving}
-              className="rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 disabled:opacity-50"
-            >
-              Cancelar
-            </button>
+
+            {!storageReady && !formError && (
+              <div role="status" className="flex items-center gap-3 rounded-xl border border-pos-border bg-pos-surface p-3 text-sm text-gray-600">
+                <LoaderCircle size={20} className="shrink-0 animate-spin text-pos-accent" aria-hidden="true" />
+                Revisando intentos de pago...
+              </div>
+            )}
+
+            {paymentPendingVerification && (
+              <div role="status" className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-amber-900">
+                <div className="flex items-start gap-3">
+                  <ShieldAlert size={23} className="mt-0.5 shrink-0" aria-hidden="true" />
+                  <div className="min-w-0">
+                    <p className="font-semibold">{saving ? "Registrando pago..." : "Pago pendiente de verificación"}</p>
+                    <p className="mt-1 text-sm">
+                      {saving ? "Espera la confirmación del cobro." : "Verifica el resultado del intento original. El monto y el método están bloqueados para evitar confusiones."}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Importe: se mantiene la entrada decimal original */}
+            <section className="rounded-2xl border border-pos-border bg-pos-surface p-4">
+              <label htmlFor="payment-amount" className="block text-sm font-bold">
+                Monto a pagar
+              </label>
+              <div className="mt-3 flex flex-wrap items-stretch gap-2">
+                <div className="relative min-w-0 flex-[1_1_9rem]">
+                  <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xl font-semibold text-pos-accent" aria-hidden="true">
+                    $
+                  </span>
+
+                  <input
+                    id="payment-amount"
+                    type="text"
+                    inputMode="decimal"
+                    value={amount}
+                    onChange={(event) => setAmount(event.target.value)}
+                    disabled={fieldsLocked}
+                    placeholder="0.00"
+                    aria-describedby="payment-amount-help"
+                    className="min-h-[60px] w-full rounded-xl border border-pos-border bg-pos-surface-muted py-3 pl-9 pr-3 text-2xl font-bold tabular-nums text-pos-foreground transition-colors placeholder:text-gray-400 focus:border-pos-active-border focus-visible:ring-2 focus-visible:ring-pos-active-border disabled:bg-gray-100 disabled:text-gray-600"
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handlePayRemaining}
+                  disabled={fieldsLocked}
+                  className="inline-flex min-h-12 flex-[0_1_auto] items-center justify-center rounded-xl border border-pos-active-border bg-pos-selected px-4 py-3 text-sm font-semibold text-pos-accent transition-colors hover:bg-pos-background focus-visible:ring-2 focus-visible:ring-pos-active-border disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  Todo
+                </button>
+              </div>
+              <p id="payment-amount-help" className="mt-2 text-xs leading-relaxed text-gray-600">
+                Puedes registrar un pago parcial o liquidar el saldo.
+              </p>
+            </section>
+
+            {/* Método de pago: las tres opciones y valores se conservan */}
+            <section aria-labelledby="payment-method-title" className="rounded-2xl border border-pos-border bg-pos-surface p-4">
+              <h4 id="payment-method-title" className="text-sm font-bold">
+                Método de pago
+              </h4>
+              <div role="group" aria-labelledby="payment-method-title" className="mt-3 grid gap-2">
+                <PaymentMethodButton
+                  selected={paymentMethod === "CASH"}
+                  icon={<Banknote size={22} aria-hidden="true" />}
+                  label="Efectivo"
+                  onClick={() => setPaymentMethod("CASH")}
+                  disabled={fieldsLocked}
+                />
+
+                <PaymentMethodButton
+                  selected={paymentMethod === "CARD"}
+                  icon={<CreditCard size={22} aria-hidden="true" />}
+                  label="Tarjeta"
+                  onClick={() => setPaymentMethod("CARD")}
+                  disabled={fieldsLocked}
+                />
+
+                <PaymentMethodButton
+                  selected={paymentMethod === "TRANSFER"}
+                  icon={<Landmark size={22} aria-hidden="true" />}
+                  label="Transferencia"
+                  onClick={() => setPaymentMethod("TRANSFER")}
+                  disabled={fieldsLocked}
+                />
+              </div>
+            </section>
+          </div>
+
+          {/* Acciones siempre visibles mientras se recorre el contenido */}
+          <footer className="shrink-0 space-y-3 border-t border-pos-border bg-pos-surface px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6">
+            {formError && (
+              <div role="alert" className="max-h-28 overflow-y-auto rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+                {formError}
+              </div>
+            )}
+
+            {!formError && error && (
+              <div role="alert" className="max-h-28 overflow-y-auto rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+                {error}
+              </div>
+            )}
+
+            {paymentPendingVerification && !saving ? (
+              <div className="space-y-2">
+                <button
+                  type="button"
+                  onClick={handleVerifyPayment}
+                  disabled={
+                    saving ||
+                    verifyingPayment ||
+                    !storageReady ||
+                    !onVerifyPayment
+                  }
+                  className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl border border-amber-400 bg-amber-50 px-4 py-3 text-sm font-bold text-amber-900 transition-colors hover:bg-amber-100 focus-visible:ring-2 focus-visible:ring-amber-600 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {verifyingPayment ? (
+                    <LoaderCircle size={20} className="shrink-0 animate-spin" aria-hidden="true" />
+                  ) : (
+                    <ShieldAlert size={20} className="shrink-0" aria-hidden="true" />
+                  )}
+                  {verifyingPayment
+                    ? "Verificando estado del pago..."
+                    : "Verificar estado del pago"}
+                </button>
+
+                <p className="text-xs leading-relaxed text-amber-800">
+                  Esta consulta no registra otro cobro.
+                  El intento original permanece protegido
+                  hasta confirmar su resultado.
+                </p>
+              </div>
+            ) : null}
 
             <button
               type="submit"
@@ -545,15 +557,30 @@ export default function PaymentModal({
                 paymentPendingVerification ||
                 remainingInCents <= 0
               }
-              className="rounded-lg bg-gray-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-50"
+              className={`${paymentPendingVerification && !saving ? "hidden" : "flex"} min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-pos-primary px-4 py-3 font-bold text-pos-primary-foreground transition-colors hover:bg-pos-primary-hover focus-visible:ring-2 focus-visible:ring-pos-active-border disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-600`}
             >
+              {saving ? (
+                <LoaderCircle size={20} className="shrink-0 animate-spin" aria-hidden="true" />
+              ) : (
+                <WalletCards size={20} aria-hidden="true" />
+              )}
+
               {saving
                 ? "Registrando..."
                 : paymentPendingVerification
                   ? "Pago pendiente de verificación"
                   : "Registrar pago"}
             </button>
-          </div>
+
+            <button
+              type="button"
+              onClick={handleClose}
+              disabled={saving}
+              className="flex min-h-11 w-full items-center justify-center rounded-xl border border-pos-border bg-pos-surface px-4 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-pos-surface-muted focus-visible:ring-2 focus-visible:ring-pos-active-border disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {paymentPendingVerification ? "Cerrar" : "Cancelar"}
+            </button>
+          </footer>
         </form>
       </div>
     </div>
@@ -565,6 +592,7 @@ type PaymentMethodButtonProps = {
   icon: React.ReactNode;
   label: string;
   onClick: () => void;
+  disabled: boolean;
 };
 
 function PaymentMethodButton({
@@ -572,19 +600,33 @@ function PaymentMethodButton({
   icon,
   label,
   onClick,
+  disabled,
 }: PaymentMethodButtonProps) {
   return (
     <button
       type="button"
       onClick={onClick}
-      className={
+      disabled={disabled}
+      aria-pressed={selected}
+      className={`flex min-h-[60px] w-full items-center gap-3 rounded-xl border px-3 py-3 text-left transition-colors focus-visible:ring-2 focus-visible:ring-pos-active-border disabled:cursor-not-allowed disabled:opacity-70 ${
         selected
-          ? "flex items-center justify-center gap-2 rounded-lg border border-gray-900 bg-gray-900 px-3 py-2.5 text-sm font-medium text-white"
-          : "flex items-center justify-center gap-2 rounded-lg border border-gray-200 px-3 py-2.5 text-sm font-medium text-gray-600 transition hover:bg-gray-50"
-      }
+          ? "border-pos-active-border bg-pos-selected text-pos-accent"
+          : "border-pos-border bg-pos-surface-muted text-gray-700 hover:border-pos-active-border"
+      }`}
     >
-      {icon}
-      {label}
+      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${selected ? "bg-pos-primary text-pos-primary-foreground" : "bg-pos-surface text-pos-accent"}`}>
+        {icon}
+      </span>
+
+      <span className="min-w-0 flex-1 break-words text-sm font-semibold">
+        {label}
+      </span>
+
+      {selected ? (
+        <CheckCircle2 size={22} className="shrink-0 text-pos-accent" aria-hidden="true" />
+      ) : (
+        <span className="h-5 w-5 shrink-0 rounded-full border border-gray-400" aria-hidden="true" />
+      )}
     </button>
   );
 }

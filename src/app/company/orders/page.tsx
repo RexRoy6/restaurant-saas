@@ -6,17 +6,15 @@ import OrdersTabs from "@/modules/orders/components/OrdersTabs";
 
 export default function OrdersPage() {
   return (
-    <div className="relative">
+    <div className="relative min-w-0">
       <PageHeader
         title="Órdenes"
         icon={FileText}
+        variant="pos"
       />
 
-      <div className="mt-6">
+      <div className="space-y-4 sm:space-y-6">
         <OrdersTabs />
-      </div>
-
-      <div className="mt-6">
         <ChecksManager />
       </div>
     </div>
