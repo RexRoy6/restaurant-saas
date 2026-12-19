@@ -126,8 +126,8 @@ export default function CheckDetail({
 
     if (loading) {
         return (
-            <div role="status" className="flex flex-col items-center gap-3 rounded-2xl border border-[#E6E4FF] bg-white p-8 text-center shadow-sm">
-                <LoaderCircle size={28} className="animate-spin text-[#3730A3]" aria-hidden="true" />
+            <div role="status" className="flex flex-col items-center gap-3 rounded-2xl border border-pos-border bg-pos-surface p-8 text-center shadow-sm">
+                <LoaderCircle size={28} className="animate-spin text-pos-accent" aria-hidden="true" />
                 <p className="text-sm text-gray-600">
                     Cargando cuenta...
                 </p>
@@ -140,7 +140,7 @@ export default function CheckDetail({
             <div className="space-y-4">
                 <Link
                     href="/company/orders"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-xl px-3 text-sm font-semibold text-[#3730A3] transition-colors hover:bg-[#E6E4FF] focus-visible:ring-2 focus-visible:ring-[#535BF2]"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-xl px-3 text-sm font-semibold text-pos-accent transition-colors hover:bg-pos-selected focus-visible:ring-2 focus-visible:ring-pos-active-border"
                 >
                     <ArrowLeft size={17} />
                     Volver a órdenes
@@ -230,14 +230,14 @@ export default function CheckDetail({
 
     return (
         <>
-            <div className="space-y-4 text-[#242424] sm:space-y-6">
+            <div className="space-y-4 text-pos-foreground sm:space-y-6">
                 <Link
                     href={
                         check.status === "CLOSED"
                             ? "/company/orders/paid-pending"
                             : "/company/orders"
                     }
-                    className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#E6E4FF] bg-white px-3 text-sm font-semibold text-[#3730A3] transition-colors hover:bg-[#E6E4FF] focus-visible:ring-2 focus-visible:ring-[#535BF2]"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-pos-border bg-pos-surface px-3 text-sm font-semibold text-pos-accent transition-colors hover:bg-pos-selected focus-visible:ring-2 focus-visible:ring-pos-active-border"
                 >
                     <ArrowLeft size={18} aria-hidden="true" />
                     Volver a órdenes
@@ -277,11 +277,11 @@ export default function CheckDetail({
                 {/* Información de la cuenta */}
                 <section
                     aria-labelledby="check-detail-title"
-                    className="rounded-2xl border border-[#E6E4FF] bg-white p-4 shadow-sm sm:p-6"
+                    className="rounded-2xl border border-pos-border bg-pos-surface p-4 shadow-sm sm:p-6"
                 >
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                         <div className="flex min-w-0 flex-1 items-start gap-3">
-                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#E6E4FF] text-[#3730A3]">
+                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-pos-selected text-pos-accent">
                                 <ReceiptText size={24} aria-hidden="true" />
                             </div>
 
@@ -318,7 +318,7 @@ export default function CheckDetail({
                                 </p>
 
                                 {check.note && (
-                                    <p className="mt-3 whitespace-pre-wrap break-words rounded-xl bg-[#F8F7FF] px-3 py-2 text-sm text-gray-700">
+                                    <p className="mt-3 whitespace-pre-wrap break-words rounded-xl bg-pos-surface-muted px-3 py-2 text-sm text-gray-700">
                                         {check.note}
                                     </p>
                                 )}
@@ -351,7 +351,7 @@ export default function CheckDetail({
                                     setShowCancelCheckModal(true);
                                 }}
                                 disabled={saving}
-                                className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl border border-red-200 bg-white px-4 py-2 text-sm font-semibold text-red-700 transition-colors hover:bg-red-50 focus-visible:ring-2 focus-visible:ring-red-500 disabled:cursor-not-allowed disabled:opacity-50"
+                                className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl border border-red-200 bg-pos-surface px-4 py-2 text-sm font-semibold text-red-700 transition-colors hover:bg-red-50 focus-visible:ring-2 focus-visible:ring-red-500 disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 Cancelar cuenta
                             </button>
@@ -362,16 +362,16 @@ export default function CheckDetail({
                 {/* Resumen de la cuenta y acciones de cobro */}
                 <section
                     aria-labelledby="check-summary-title"
-                    className="rounded-2xl border border-[#E6E4FF] bg-white p-4 shadow-sm sm:p-6"
+                    className="rounded-2xl border border-pos-border bg-pos-surface p-4 shadow-sm sm:p-6"
                 >
                     <h3 id="check-summary-title" className="mb-3 text-lg font-bold">
                         Resumen de la cuenta
                     </h3>
 
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
-                        <div className="min-w-0 rounded-xl border border-[#E6E4FF] bg-[#F8F7FF] p-3 sm:p-4">
+                        <div className="min-w-0 rounded-xl border border-pos-border bg-pos-surface-muted p-3 sm:p-4">
                             <div className="flex items-center gap-2 text-sm font-medium text-gray-600">
-                                <WalletCards size={18} className="shrink-0 text-[#3730A3]" aria-hidden="true" />
+                                <WalletCards size={18} className="shrink-0 text-pos-accent" aria-hidden="true" />
                                 Total
                             </div>
                             <p className="mt-2 break-words text-lg font-bold tabular-nums sm:text-2xl">
@@ -379,9 +379,9 @@ export default function CheckDetail({
                             </p>
                         </div>
 
-                        <div className="min-w-0 rounded-xl border border-[#E6E4FF] bg-[#F8F7FF] p-3 sm:p-4">
+                        <div className="min-w-0 rounded-xl border border-pos-border bg-pos-surface-muted p-3 sm:p-4">
                             <div className="flex items-center gap-2 text-sm font-medium text-gray-600">
-                                <CreditCard size={18} className="shrink-0 text-[#3730A3]" aria-hidden="true" />
+                                <CreditCard size={18} className="shrink-0 text-pos-accent" aria-hidden="true" />
                                 Pagado
                             </div>
                             <p className="mt-2 break-words text-lg font-bold tabular-nums sm:text-2xl">
@@ -389,7 +389,7 @@ export default function CheckDetail({
                             </p>
                         </div>
 
-                        <div className="col-span-2 flex min-w-0 flex-wrap items-center justify-between gap-2 rounded-xl border border-[#A5A9FF] bg-[#E6E4FF] p-4 text-[#3730A3] sm:col-span-1 sm:block">
+                        <div className="col-span-2 flex min-w-0 flex-wrap items-center justify-between gap-2 rounded-xl border border-pos-primary bg-pos-selected p-4 text-pos-accent sm:col-span-1 sm:block">
                             <div className="flex items-center gap-2 text-sm font-semibold">
                                 <Banknote size={19} className="shrink-0" aria-hidden="true" />
                                 Saldo restante
@@ -411,7 +411,7 @@ export default function CheckDetail({
                                         setShowPaymentModal(true);
                                     }}
                                     disabled={saving || Boolean(syncError)}
-                                    className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#A5A9FF] px-5 py-3 font-bold text-[#302A81] transition-colors hover:bg-[#B9BCFF] focus-visible:ring-2 focus-visible:ring-[#535BF2] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-600 sm:w-auto sm:min-w-48"
+                                    className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-pos-primary px-5 py-3 font-bold text-pos-primary-foreground transition-colors hover:bg-pos-primary-hover focus-visible:ring-2 focus-visible:ring-pos-active-border focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-600 sm:w-auto sm:min-w-48"
                                 >
                                     <WalletCards size={20} aria-hidden="true" />
                                     Cobrar
@@ -431,7 +431,7 @@ export default function CheckDetail({
                                         setShowPaymentModal(true);
                                     }}
                                     disabled={saving}
-                                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-amber-400 bg-white px-4 py-3 text-sm font-semibold text-amber-900 transition-colors hover:bg-amber-100 focus-visible:ring-2 focus-visible:ring-amber-600 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+                                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-amber-400 bg-pos-surface px-4 py-3 text-sm font-semibold text-amber-900 transition-colors hover:bg-amber-100 focus-visible:ring-2 focus-visible:ring-amber-600 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                                 >
                                     Verificar pago pendiente
                                 </button>
@@ -443,11 +443,11 @@ export default function CheckDetail({
                 {/* Órdenes: OrderCard conserva sus props y callbacks originales */}
                 <section
                     aria-labelledby="check-orders-title"
-                    className="min-w-0 rounded-2xl border border-[#E6E4FF] bg-white shadow-sm"
+                    className="min-w-0 rounded-2xl border border-pos-border bg-pos-surface shadow-sm"
                 >
-                    <header className="flex flex-col gap-3 rounded-t-2xl border-b border-[#E6E4FF] bg-[#F1EFFF] px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+                    <header className="flex flex-col gap-3 rounded-t-2xl border-b border-pos-border bg-pos-background px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
                         <div className="flex min-w-0 items-center gap-3">
-                            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E6E4FF] text-[#3730A3]">
+                            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-pos-selected text-pos-accent">
                                 <ReceiptText size={21} aria-hidden="true" />
                             </div>
                             <div className="min-w-0">
@@ -466,7 +466,7 @@ export default function CheckDetail({
                                     setShowOrderModal(true);
                                 }}
                                 disabled={saving}
-                                className="inline-flex min-h-[52px] w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#A5A9FF] px-5 py-3 font-bold text-[#302A81] transition-colors hover:bg-[#B9BCFF] focus-visible:ring-2 focus-visible:ring-[#535BF2] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-600 sm:w-auto"
+                                className="inline-flex min-h-[52px] w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-pos-primary px-5 py-3 font-bold text-pos-primary-foreground transition-colors hover:bg-pos-primary-hover focus-visible:ring-2 focus-visible:ring-pos-active-border focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-600 sm:w-auto"
                             >
                                 <Plus size={21} aria-hidden="true" />
                                 Agregar productos
@@ -476,7 +476,7 @@ export default function CheckDetail({
 
                     {check.orders.length === 0 ? (
                         <div className="flex flex-col items-center gap-3 px-4 py-10 text-center sm:py-14">
-                            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#E6E4FF] text-[#3730A3]">
+                            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-pos-selected text-pos-accent">
                                 <ReceiptText size={28} aria-hidden="true" />
                             </div>
                             <p className="font-semibold">Todavía no hay órdenes</p>
@@ -485,7 +485,7 @@ export default function CheckDetail({
                             </p>
                         </div>
                     ) : (
-                        <div className="divide-y divide-[#E6E4FF]">
+                        <div className="divide-y divide-pos-border">
                             {check.orders.map((order) => (
                                 <OrderCard
                                     key={order.id}

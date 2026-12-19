@@ -232,11 +232,11 @@ export default function CreateOrderModal({
           role="dialog"
           aria-modal="true"
           aria-labelledby="create-order-title"
-          className="flex h-dvh w-full flex-col overflow-hidden bg-[#F1EFFF] text-[#242424] md:h-[92dvh] md:max-w-6xl md:rounded-3xl md:shadow-2xl"
+          className="flex h-dvh w-full flex-col overflow-hidden bg-pos-background text-pos-foreground md:h-[92dvh] md:max-w-6xl md:rounded-3xl md:shadow-2xl"
         >
           {/* Encabezado */}
-          <header className="flex shrink-0 items-center gap-3 border-b border-[#E6E4FF] bg-white px-4 py-4 md:px-6">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#E6E4FF] text-[#3730A3]">
+          <header className="flex shrink-0 items-center gap-3 border-b border-pos-border bg-pos-surface px-4 py-4 md:px-6">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-pos-selected text-pos-accent">
               <Coffee size={24} aria-hidden="true" />
             </div>
 
@@ -254,7 +254,7 @@ export default function CreateOrderModal({
               onClick={handleClose}
               disabled={saving}
               aria-label="Cerrar"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-600 transition-colors hover:bg-gray-200 focus-visible:ring-2 focus-visible:ring-[#535BF2] disabled:opacity-50"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-600 transition-colors hover:bg-gray-200 focus-visible:ring-2 focus-visible:ring-pos-active-border disabled:opacity-50"
             >
               <X size={20} />
             </button>
@@ -267,7 +267,7 @@ export default function CreateOrderModal({
               className={`${showMobileCart ? "hidden" : "flex"} min-h-0 min-w-0 flex-col md:flex`}
             >
               {!loading && !loadError && (
-                <div className="shrink-0 border-b border-[#E6E4FF] bg-[#F1EFFF] pt-4">
+                <div className="shrink-0 border-b border-pos-border bg-pos-background pt-4">
                   {categories.length > 0 && (
                     <nav aria-label="Categorías de productos" className="overflow-x-auto px-4 pb-3 md:px-6">
                       <div className="flex w-max items-center gap-2">
@@ -275,7 +275,7 @@ export default function CreateOrderModal({
                           type="button"
                           aria-pressed={selectedCategoryId === null}
                           onClick={() => setSelectedCategoryId(null)}
-                          className={`min-h-11 shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-[#535BF2] ${selectedCategoryId === null ? "border-[#535BF2] bg-[#A5A9FF] text-[#302A81]" : "border-[#E6E4FF] bg-white text-[#3730A3] hover:border-[#A5A9FF]"}`}
+                          className={`min-h-11 shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-pos-active-border ${selectedCategoryId === null ? "border-pos-active-border bg-pos-primary text-pos-primary-foreground" : "border-pos-border bg-pos-surface text-pos-accent hover:border-pos-primary"}`}
                         >
                           Todos
                         </button>
@@ -286,7 +286,7 @@ export default function CreateOrderModal({
                             type="button"
                             aria-pressed={selectedCategoryId === category.id}
                             onClick={() => setSelectedCategoryId(category.id)}
-                            className={`min-h-11 shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-[#535BF2] ${selectedCategoryId === category.id ? "border-[#535BF2] bg-[#A5A9FF] text-[#302A81]" : "border-[#E6E4FF] bg-white text-[#3730A3] hover:border-[#A5A9FF]"}`}
+                            className={`min-h-11 shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-pos-active-border ${selectedCategoryId === category.id ? "border-pos-active-border bg-pos-primary text-pos-primary-foreground" : "border-pos-border bg-pos-surface text-pos-accent hover:border-pos-primary"}`}
                           >
                             {category.name}
                           </button>
@@ -311,7 +311,7 @@ export default function CreateOrderModal({
               <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 md:p-6">
                 {loading ? (
                   <div role="status" className="flex flex-col items-center gap-3 py-12 text-sm text-gray-600">
-                    <LoaderCircle size={28} className="animate-spin text-[#3730A3]" />
+                    <LoaderCircle size={28} className="animate-spin text-pos-accent" />
                     Cargando productos...
                   </div>
                 ) : loadError ? (
@@ -319,12 +319,12 @@ export default function CreateOrderModal({
                     {loadError}
                   </div>
                 ) : availableProducts.length === 0 ? (
-                  <div className="flex flex-col items-center gap-3 rounded-2xl border border-[#E6E4FF] bg-white p-8 text-center">
-                    <ShoppingCart size={28} className="text-[#3730A3]" aria-hidden="true" />
+                  <div className="flex flex-col items-center gap-3 rounded-2xl border border-pos-border bg-pos-surface p-8 text-center">
+                    <ShoppingCart size={28} className="text-pos-accent" aria-hidden="true" />
                     <p className="font-medium">No hay productos disponibles</p>
                   </div>
                 ) : visibleProducts.length === 0 ? (
-                  <div className="rounded-2xl border border-[#E6E4FF] bg-white p-8 text-center text-sm text-gray-600">
+                  <div className="rounded-2xl border border-pos-border bg-pos-surface p-8 text-center text-sm text-gray-600">
                     No hay productos en esta categoría.
                   </div>
                 ) : (
@@ -341,7 +341,7 @@ export default function CreateOrderModal({
                           onClick={() => setSelectedProduct(product)}
                           disabled={saving}
                           aria-label={`Agregar ${product.name}, ${formatCurrency(product.priceInCents)}`}
-                          className="flex min-h-[96px] min-w-0 items-center gap-3 rounded-2xl border border-[#E6E4FF] bg-white p-3 text-left transition-colors hover:border-[#A5A9FF] hover:bg-[#F8F7FF] focus-visible:ring-2 focus-visible:ring-[#535BF2] active:border-[#535BF2] active:bg-[#E6E4FF] disabled:opacity-50"
+                          className="flex min-h-[96px] min-w-0 items-center gap-3 rounded-2xl border border-pos-border bg-pos-surface p-3 text-left transition-colors hover:border-pos-primary hover:bg-pos-surface-muted focus-visible:ring-2 focus-visible:ring-pos-active-border active:border-pos-active-border active:bg-pos-selected disabled:opacity-50"
                         >
                           <div className="min-w-0 flex-1">
                             <p className="break-words text-base font-semibold leading-snug">
@@ -350,12 +350,12 @@ export default function CreateOrderModal({
                             <p className="mt-1 break-words text-xs text-gray-600">
                               {category?.name ?? "Categoría"}
                             </p>
-                            <p className="mt-1 text-base font-bold tabular-nums text-[#3730A3]">
+                            <p className="mt-1 text-base font-bold tabular-nums text-pos-accent">
                               {formatCurrency(product.priceInCents)}
                             </p>
                           </div>
 
-                          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#A5A9FF] text-[#302A81]" aria-hidden="true">
+                          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-pos-primary text-pos-primary-foreground" aria-hidden="true">
                             <Plus size={22} />
                           </span>
                         </button>
@@ -366,16 +366,16 @@ export default function CreateOrderModal({
               </div>
 
               {/* Barra del pedido: únicamente en móviles */}
-              <footer className="shrink-0 border-t border-[#E6E4FF] bg-white px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] md:hidden">
+              <footer className="shrink-0 border-t border-pos-border bg-pos-surface px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] md:hidden">
                 <button
                   type="button"
                   onClick={() => setShowMobileCart(true)}
-                  className="flex min-h-[60px] w-full items-center gap-3 rounded-xl bg-[#A5A9FF] px-4 py-3 text-left text-[#302A81] transition-colors hover:bg-[#B9BCFF] focus-visible:ring-2 focus-visible:ring-[#535BF2] focus-visible:ring-offset-2"
+                  className="flex min-h-[60px] w-full items-center gap-3 rounded-xl bg-pos-primary px-4 py-3 text-left text-pos-primary-foreground transition-colors hover:bg-pos-primary-hover focus-visible:ring-2 focus-visible:ring-pos-active-border focus-visible:ring-offset-2"
                 >
                   <ShoppingCart size={23} className="shrink-0" aria-hidden="true" />
                   <span className="min-w-0 flex-1">
                     <span className="block text-sm font-semibold">Ver pedido</span>
-                    <span className="block text-xs text-[#302A81]">
+                    <span className="block text-xs text-pos-primary-foreground">
                       {totalQuantity} {totalQuantity === 1 ? "producto" : "productos"}
                     </span>
                   </span>
@@ -390,20 +390,20 @@ export default function CreateOrderModal({
             {/* Carrito: pantalla en móvil, panel lateral en escritorio */}
             <section
               aria-label="Pedido actual"
-              className={`${showMobileCart ? "flex" : "hidden"} min-h-0 min-w-0 flex-col bg-[#F8F7FF] md:flex md:border-l md:border-[#E6E4FF]`}
+              className={`${showMobileCart ? "flex" : "hidden"} min-h-0 min-w-0 flex-col bg-pos-surface-muted md:flex md:border-l md:border-pos-border`}
             >
-              <header className="flex shrink-0 items-center gap-3 border-b border-[#E6E4FF] bg-white px-4 py-4 md:px-5">
+              <header className="flex shrink-0 items-center gap-3 border-b border-pos-border bg-pos-surface px-4 py-4 md:px-5">
                 <button
                   type="button"
                   onClick={() => setShowMobileCart(false)}
                   disabled={saving}
                   aria-label="Volver al menú"
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E6E4FF] text-[#3730A3] focus-visible:ring-2 focus-visible:ring-[#535BF2] disabled:opacity-50 md:hidden"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-pos-selected text-pos-accent focus-visible:ring-2 focus-visible:ring-pos-active-border disabled:opacity-50 md:hidden"
                 >
                   <ArrowLeft size={20} />
                 </button>
 
-                <div className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E6E4FF] text-[#3730A3] md:flex">
+                <div className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-pos-selected text-pos-accent md:flex">
                   <ShoppingCart size={20} aria-hidden="true" />
                 </div>
 
@@ -418,7 +418,7 @@ export default function CreateOrderModal({
               <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain p-4">
                 {cart.length === 0 ? (
                   <div className="flex flex-col items-center gap-3 py-10 text-center">
-                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#E6E4FF] text-[#3730A3]">
+                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-pos-selected text-pos-accent">
                       <ShoppingCart size={30} aria-hidden="true" />
                     </div>
                     <p className="font-semibold">Tu pedido está vacío</p>
@@ -428,7 +428,7 @@ export default function CreateOrderModal({
                   </div>
                 ) : (
                   cart.map((item) => (
-                    <article key={item.cartId} className="rounded-2xl border border-[#E6E4FF] bg-white p-3">
+                    <article key={item.cartId} className="rounded-2xl border border-pos-border bg-pos-surface p-3">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0 flex-1">
                           <p className="break-words text-base font-bold leading-snug">
@@ -439,7 +439,7 @@ export default function CreateOrderModal({
                             <ul className="mt-2 space-y-1">
                               {item.modifierSummary.map((summary, index) => (
                                 <li key={`${summary}-${index}`} className="flex items-start gap-2 text-xs text-gray-600">
-                                  <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A5A9FF]" />
+                                  <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-pos-primary" />
                                   <span className="min-w-0 break-words">{summary}</span>
                                 </li>
                               ))}
@@ -452,20 +452,20 @@ export default function CreateOrderModal({
                           onClick={() => removeCartItem(item.cartId)}
                           disabled={saving}
                           aria-label={`Eliminar ${item.productName}`}
-                          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gray-50 text-gray-500 transition-colors hover:bg-red-50 hover:text-red-700 focus-visible:ring-2 focus-visible:ring-[#535BF2] disabled:opacity-50"
+                          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gray-50 text-gray-500 transition-colors hover:bg-red-50 hover:text-red-700 focus-visible:ring-2 focus-visible:ring-pos-active-border disabled:opacity-50"
                         >
                           <Trash2 size={18} />
                         </button>
                       </div>
 
                       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-gray-100 pt-3">
-                        <div className="flex items-center gap-2 rounded-xl bg-[#F1EFFF] p-1">
+                        <div className="flex items-center gap-2 rounded-xl bg-pos-background p-1">
                           <button
                             type="button"
                             onClick={() => changeCartQuantity(item.cartId, -1)}
                             disabled={saving}
                             aria-label={`Disminuir cantidad de ${item.productName}`}
-                            className="flex h-11 w-11 items-center justify-center rounded-lg border border-gray-200 bg-white text-[#3730A3] focus-visible:ring-2 focus-visible:ring-[#535BF2] disabled:opacity-50"
+                            className="flex h-11 w-11 items-center justify-center rounded-lg border border-gray-200 bg-pos-surface text-pos-accent focus-visible:ring-2 focus-visible:ring-pos-active-border disabled:opacity-50"
                           >
                             <Minus size={18} />
                           </button>
@@ -479,13 +479,13 @@ export default function CreateOrderModal({
                             onClick={() => changeCartQuantity(item.cartId, 1)}
                             disabled={saving}
                             aria-label={`Aumentar cantidad de ${item.productName}`}
-                            className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#A5A9FF] text-[#302A81] focus-visible:ring-2 focus-visible:ring-[#535BF2] disabled:opacity-50"
+                            className="flex h-11 w-11 items-center justify-center rounded-lg bg-pos-primary text-pos-primary-foreground focus-visible:ring-2 focus-visible:ring-pos-active-border disabled:opacity-50"
                           >
                             <Plus size={18} />
                           </button>
                         </div>
 
-                        <p className="text-base font-bold tabular-nums text-[#3730A3]">
+                        <p className="text-base font-bold tabular-nums text-pos-accent">
                           {formatCurrency(item.estimatedUnitPriceInCents * item.quantity)}
                         </p>
                       </div>
@@ -497,14 +497,14 @@ export default function CreateOrderModal({
                   type="button"
                   onClick={() => setShowMobileCart(false)}
                   disabled={saving}
-                  className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#A5A9FF] bg-white px-4 py-3 text-sm font-semibold text-[#3730A3] focus-visible:ring-2 focus-visible:ring-[#535BF2] disabled:opacity-50 md:hidden"
+                  className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-pos-primary bg-pos-surface px-4 py-3 text-sm font-semibold text-pos-accent focus-visible:ring-2 focus-visible:ring-pos-active-border disabled:opacity-50 md:hidden"
                 >
                   <Plus size={18} aria-hidden="true" />
                   Agregar más productos
                 </button>
               </div>
 
-              <footer className="shrink-0 space-y-3 border-t border-[#E6E4FF] bg-white px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:px-5">
+              <footer className="shrink-0 space-y-3 border-t border-pos-border bg-pos-surface px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:px-5">
                 {formError && (
                   <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{formError}</p>
                 )}
@@ -515,7 +515,7 @@ export default function CreateOrderModal({
 
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-sm text-gray-600">Total estimado</span>
-                  <span aria-live="polite" className="text-2xl font-bold tabular-nums text-[#3730A3]">
+                  <span aria-live="polite" className="text-2xl font-bold tabular-nums text-pos-accent">
                     {formatCurrency(totalInCents)}
                   </span>
                 </div>
@@ -524,7 +524,7 @@ export default function CreateOrderModal({
                   type="button"
                   onClick={() => void handleSubmit()}
                   disabled={saving || loading || cart.length === 0}
-                  className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#A5A9FF] px-4 py-3 font-semibold text-[#302A81] transition-colors hover:bg-[#B9BCFF] focus-visible:ring-2 focus-visible:ring-[#535BF2] disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-600"
+                  className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-pos-primary px-4 py-3 font-semibold text-pos-primary-foreground transition-colors hover:bg-pos-primary-hover focus-visible:ring-2 focus-visible:ring-pos-active-border disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-600"
                 >
                   {saving ? (
                     <>
