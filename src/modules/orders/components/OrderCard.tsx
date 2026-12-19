@@ -2,9 +2,9 @@ import {
     Ban,
     CheckCircle2,
     ChefHat,
-    Circle,
     Clock3,
     PackageCheck,
+    ReceiptText,
 } from "lucide-react";
 
 import type {
@@ -181,245 +181,216 @@ export default function OrderCard({
         hasCancellableStatus;
 
     return (
-        <div
+        <article
             className={
                 cancelled
-                    ? "bg-gray-50/70 px-5 py-5"
-                    : "bg-white px-5 py-5"
+                    ? "min-w-0 bg-gray-50/70 px-3 py-4 sm:px-5 sm:py-5"
+                    : "min-w-0 bg-pos-surface px-3 py-4 sm:px-5 sm:py-5"
             }
         >
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                <div>
-                    <div className="flex flex-wrap items-center gap-2">
+            {/* Identificación y estado de la orden */}
+            <header className="flex flex-wrap items-start justify-between gap-3">
+                <div className="flex min-w-0 flex-[1_1_10rem] items-start gap-3">
+                    <div
+                        className={
+                            cancelled
+                                ? "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-gray-600"
+                                : "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-pos-selected text-pos-accent"
+                        }
+                    >
+                        <ReceiptText size={22} aria-hidden="true" />
+                    </div>
+
+                    <div className="min-w-0 flex-1">
                         <h4
                             className={
                                 cancelled
-                                    ? "font-semibold text-gray-500"
-                                    : "font-semibold text-gray-900"
+                                    ? "break-words text-base font-bold text-gray-600"
+                                    : "break-words text-base font-bold text-pos-foreground"
                             }
                         >
                             Orden #{order.id}
                         </h4>
 
-                        <span
-                            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${getStatusClasses(
-                                order.status,
-                            )}`}
-                        >
-                            <StatusIcon
-                                status={order.status}
-                            />
-
-                            {getStatusLabel(
-                                order.status,
-                            )}
-                        </span>
+                        <p className="mt-1 text-xs text-gray-600">
+                            {formatDate(order.createdAt)}
+                            {" · "}
+                            {order.items.length}{" "}
+                            {order.items.length === 1
+                                ? "partida"
+                                : "partidas"}
+                        </p>
                     </div>
-
-                    <p className="mt-1.5 text-xs text-gray-400">
-                        {formatDate(order.createdAt)}
-                    </p>
                 </div>
 
-                <div className="sm:text-right">
-                    <p
-                        className={
-                            cancelled
-                                ? "text-lg font-semibold text-gray-400 line-through"
-                                : "text-lg font-semibold text-gray-900"
-                        }
-                    >
-                        {formatCurrency(
-                            order.totalInCents,
-                        )}
-                    </p>
+                <span
+                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-semibold ${getStatusClasses(order.status)}`}
+                >
+                    <StatusIcon status={order.status} />
+                    {getStatusLabel(order.status)}
+                </span>
+            </header>
 
-                    <p className="mt-0.5 text-xs text-gray-400">
-                        {order.items.length}{" "}
-                        {order.items.length === 1
-                            ? "partida"
-                            : "partidas"}
-                    </p>
-                </div>
-            </div>
+            {/* Productos y modificadores de la orden */}
+            <ul className="mt-4 divide-y divide-pos-border rounded-2xl border border-pos-border bg-pos-surface">
+                {order.items.map((item) => (
+                    <li key={item.id} className="p-3 sm:p-4">
+                        <div className="flex items-start gap-3">
+                            <div
+                                className={
+                                    cancelled
+                                        ? "flex min-h-9 min-w-9 shrink-0 items-center justify-center rounded-lg bg-gray-100 px-2 text-sm font-bold tabular-nums text-gray-600"
+                                        : "flex min-h-9 min-w-9 shrink-0 items-center justify-center rounded-lg bg-pos-selected px-2 text-sm font-bold tabular-nums text-pos-accent"
+                                }
+                            >
+                                {item.quantity}×
+                            </div>
 
-            <div className="mt-4 overflow-hidden rounded-xl border border-gray-100">
-                {order.items.map(
-                    (item, index) => (
-                        <div
-                            key={item.id}
-                            className={`flex items-start justify-between gap-4 px-4 py-3 ${index !==
-                                order.items.length - 1
-                                ? "border-b border-gray-100"
-                                : ""
-                                }`}
-                        >
-                            <div className="flex min-w-0 items-start gap-3">
-                                <div className="flex h-7 min-w-7 items-center justify-center rounded-md bg-gray-100 px-1.5 text-xs font-semibold text-gray-600">
-                                    {item.quantity}×
-                                </div>
-
-
-                                <div className="min-w-0 flex-1">
+                            <div className="min-w-0 flex-1">
+                                <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
                                     <p
                                         className={
                                             cancelled
-                                                ? "break-words text-sm font-medium text-gray-500"
-                                                : "break-words text-sm font-medium text-gray-800"
+                                                ? "min-w-0 flex-[1_1_8rem] break-words text-sm font-semibold text-gray-600"
+                                                : "min-w-0 flex-[1_1_8rem] break-words text-base font-semibold leading-snug text-pos-foreground"
                                         }
                                     >
                                         {item.productName}
                                     </p>
 
-                                    {/* Categoría y precio final por unidad */}
-                                    <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-400">
-                                        <span>{item.categoryName}</span>
-
-                                        <span>
-                                            {formatCurrency(item.unitPriceInCents)} c/u
-                                        </span>
-                                    </div>
-
-                                    {/* Modificadores históricos seleccionados */}
-                                    {item.modifiers.length > 0 && (
-                                        <div
-                                            className={
-                                                cancelled
-                                                    ? "mt-3 space-y-2 rounded-lg border border-gray-200 bg-gray-50 p-3"
-                                                    : "mt-3 space-y-2 rounded-lg border border-gray-100 bg-gray-50/80 p-3"
-                                            }
-                                        >
-                                            {item.modifiers.map((modifier) => (
-                                                <div
-                                                    key={modifier.id}
-                                                    className="flex items-start justify-between gap-3"
-                                                >
-                                                    <div className="flex min-w-0 items-start gap-2">
-                                                        <CheckCircle2
-                                                            size={14}
-                                                            className={
-                                                                cancelled
-                                                                    ? "mt-0.5 shrink-0 text-gray-400"
-                                                                    : "mt-0.5 shrink-0 text-emerald-600"
-                                                            }
-                                                        />
-
-                                                        <p
-                                                            className={
-                                                                cancelled
-                                                                    ? "break-words text-xs text-gray-400"
-                                                                    : "break-words text-xs text-gray-600"
-                                                            }
-                                                        >
-                                                            <span className="font-medium">
-                                                                {modifier.groupName}:
-                                                            </span>{" "}
-                                                            {modifier.optionName}
-                                                        </p>
-                                                    </div>
-
-                                                    {modifier.priceInCents > 0 && (
-                                                        <span
-                                                            className={
-                                                                cancelled
-                                                                    ? "shrink-0 text-xs font-medium text-gray-400"
-                                                                    : "shrink-0 text-xs font-medium text-gray-600"
-                                                            }
-                                                        >
-                                                            +{formatCurrency(modifier.priceInCents)}
-                                                        </span>
-                                                    )}
-                                                </div>
-                                            ))}
-
-                                            {/* Desglose de precio cuando hay recargos */}
-                                            {item.unitPriceInCents !==
-                                                item.baseUnitPriceInCents && (
-                                                    <div className="flex items-center justify-between gap-3 border-t border-gray-200 pt-2">
-                                                        <span className="text-xs text-gray-400">
-                                                            Precio base
-                                                        </span>
-
-                                                        <span className="text-xs text-gray-500">
-                                                            {formatCurrency(
-                                                                item.baseUnitPriceInCents,
-                                                            )}
-                                                        </span>
-                                                    </div>
-                                                )}
-                                        </div>
-                                    )}
+                                    <span
+                                        className={
+                                            cancelled
+                                                ? "max-w-full break-words text-sm font-semibold tabular-nums text-gray-600"
+                                                : "max-w-full break-words text-base font-bold tabular-nums text-pos-accent"
+                                        }
+                                    >
+                                        {formatCurrency(item.subtotalInCents)}
+                                    </span>
                                 </div>
 
-
+                                <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-600">
+                                    <span className="break-words">{item.categoryName}</span>
+                                    <span>
+                                        {formatCurrency(item.unitPriceInCents)} c/u
+                                    </span>
+                                </div>
                             </div>
+                        </div>
 
-                            <span
+                        {/* Se conserva el desglose histórico de modificadores */}
+                        {item.modifiers.length > 0 && (
+                            <div
                                 className={
                                     cancelled
-                                        ? "shrink-0 text-sm font-medium text-gray-400"
-                                        : "shrink-0 text-sm font-medium text-gray-700"
+                                        ? "mt-3 space-y-2 rounded-xl border border-gray-200 bg-gray-50 p-3"
+                                        : "mt-3 space-y-2 rounded-xl border border-pos-border bg-pos-surface-muted p-3"
                                 }
                             >
-                                {formatCurrency(
-                                    item.subtotalInCents,
+                                {item.modifiers.map((modifier) => (
+                                    <div
+                                        key={modifier.id}
+                                        className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1"
+                                    >
+                                        <div className="flex min-w-0 flex-[1_1_8rem] items-start gap-2">
+                                            <CheckCircle2
+                                                size={15}
+                                                aria-hidden="true"
+                                                className={
+                                                    cancelled
+                                                        ? "mt-0.5 shrink-0 text-gray-500"
+                                                        : "mt-0.5 shrink-0 text-pos-accent"
+                                                }
+                                            />
+                                            <p className="min-w-0 break-words text-sm text-gray-700">
+                                                <span className="font-medium">
+                                                    {modifier.groupName}:
+                                                </span>{" "}
+                                                {modifier.optionName}
+                                            </p>
+                                        </div>
+
+                                        {modifier.priceInCents > 0 && (
+                                            <span
+                                                className={
+                                                    cancelled
+                                                        ? "max-w-full break-words text-xs font-semibold tabular-nums text-gray-600"
+                                                        : "max-w-full break-words text-xs font-semibold tabular-nums text-pos-accent"
+                                                }
+                                            >
+                                                +{formatCurrency(modifier.priceInCents)}
+                                            </span>
+                                        )}
+                                    </div>
+                                ))}
+
+                                {item.unitPriceInCents !==
+                                    item.baseUnitPriceInCents && (
+                                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-pos-border pt-2 text-xs text-gray-600">
+                                        <span>Precio base</span>
+                                        <span className="font-medium tabular-nums">
+                                            {formatCurrency(item.baseUnitPriceInCents)}
+                                        </span>
+                                    </div>
                                 )}
-                            </span>
-                        </div>
-                    ),
-                )}
+                            </div>
+                        )}
+                    </li>
+                ))}
+            </ul>
+
+            {/* Total de la orden */}
+            <div
+                className={
+                    cancelled
+                        ? "mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-gray-100 px-4 py-3"
+                        : "mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-pos-background px-4 py-3"
+                }
+            >
+                <span className="text-sm font-semibold text-gray-700">
+                    Total de la orden
+                </span>
+                <p
+                    className={
+                        cancelled
+                            ? "min-w-0 break-words text-xl font-bold tabular-nums text-gray-600 line-through"
+                            : "min-w-0 break-words text-xl font-bold tabular-nums text-pos-accent sm:text-2xl"
+                    }
+                >
+                    {formatCurrency(order.totalInCents)}
+                </p>
             </div>
 
             {cancelled && (
-                <div className="mt-4 rounded-lg border border-gray-200 bg-white px-3 py-2.5">
-                    <div className="flex items-start gap-2">
-                        <Circle
-                            size={8}
-                            className="mt-1.5 shrink-0 fill-gray-400 text-gray-400"
-                        />
+                <div className="mt-3 flex items-start gap-3 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3">
+                    <Ban size={20} className="mt-0.5 shrink-0 text-gray-600" aria-hidden="true" />
 
-                        <div>
-                            <p className="text-sm font-medium text-gray-600">
-                                Orden cancelada
+                    <div className="min-w-0">
+                        <p className="text-sm font-semibold text-gray-700">
+                            Orden cancelada
+                        </p>
+
+                        {order.cancellationReason && (
+                            <p className="mt-1 whitespace-pre-wrap break-words text-sm text-gray-600">
+                                {order.cancellationReason}
                             </p>
+                        )}
 
-                            {order.cancellationReason && (
-                                <p className="mt-1 text-sm text-gray-500">
-                                    {order.cancellationReason}
-                                </p>
-                            )}
-
-                            {order.cancelledAt && (
-                                <p className="mt-1 text-xs text-gray-400">
-                                    {formatDate(
-                                        order.cancelledAt,
-                                    )}
-                                </p>
-                            )}
-                        </div>
+                        {order.cancelledAt && (
+                            <p className="mt-1 text-xs text-gray-600">
+                                {formatDate(order.cancelledAt)}
+                            </p>
+                        )}
                     </div>
                 </div>
             )}
 
-
+            {/* Las condiciones y los callbacks originales se conservan */}
             {!readOnly &&
                 (showCancelAction ||
                     (nextStatus &&
                         nextStatusLabel)) && (
-                    <div className="mt-4 flex flex-wrap justify-end gap-3">
-                        {showCancelAction && (
-                            <button
-                                type="button"
-                                disabled={saving}
-                                onClick={() =>
-                                    onCancel(order.id)
-                                }
-                                className="rounded-lg border border-red-200 px-4 py-2.5 text-sm font-medium text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
-                            >
-                                Cancelar orden
-                            </button>
-                        )}
-
+                    <footer className="mt-4 flex flex-col gap-2 sm:flex-row sm:justify-end sm:gap-3">
                         {nextStatus &&
                             nextStatusLabel && (
                                 <button
@@ -433,17 +404,30 @@ export default function OrderCard({
                                             },
                                         )
                                     }
-                                    className="rounded-lg bg-gray-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-50"
+                                    className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-pos-primary px-4 py-3 text-sm font-semibold text-pos-primary-foreground transition-colors hover:bg-pos-primary-hover focus-visible:ring-2 focus-visible:ring-pos-active-border focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                                 >
+                                    <StatusIcon status={nextStatus} />
                                     {saving
                                         ? "Actualizando..."
                                         : nextStatusLabel}
                                 </button>
                             )}
-                    </div>
+
+                        {showCancelAction && (
+                            <button
+                                type="button"
+                                disabled={saving}
+                                onClick={() =>
+                                    onCancel(order.id)
+                                }
+                                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-red-200 bg-pos-surface px-4 py-2.5 text-sm font-semibold text-red-700 transition-colors hover:bg-red-50 focus-visible:ring-2 focus-visible:ring-red-500 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+                            >
+                                <Ban size={17} aria-hidden="true" />
+                                Cancelar orden
+                            </button>
+                        )}
+                    </footer>
                 )}
-
-
-        </div>
+        </article>
     );
 }
